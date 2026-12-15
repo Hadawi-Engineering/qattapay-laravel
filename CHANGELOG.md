@@ -2,7 +2,7 @@
 
 All notable changes to `qattapay/laravel` are documented here.
 
-## Unreleased
+## 1.1.3 — 2026-12-15
 
 ### Added
 
