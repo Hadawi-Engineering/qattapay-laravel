@@ -2,6 +2,15 @@
 
 All notable changes to `qattapay/laravel` are documented here.
 
+## Unreleased
+
+### Added
+
+- Document the `customer.phone` and `display` options on `QattaPay::intents()->create()`.
+  - `customer.phone` names the organizer: checkout opens on code entry for that number, which is locked.
+  - `display.items => 'hidden'` shows shoppers only the order total, and makes `itemSnapshot` optional.
+  - The client already sends the array as-is, so no code changes were needed. Requires the matching QattaPay API release.
+
 ## 1.1.2 — 2026-10-27
 
 ### Docs

@@ -160,6 +160,27 @@ QattaPay::intents()->create([/* ... */]);
 QattaPay::intents()->get($intentId);
 ```
 
+#### Known organizer and total-only orders
+
+Use these when the shopper is already signed in on your side, or when the basket shouldn't be shown to the group:
+
+- `customer.phone`: the organizer's mobile in E.164 (`+9665XXXXXXXX` for SAR, `+9715XXXXXXXX` for AED). Checkout opens straight on code entry and sends the code to that number on arrival. Only that number can start the group payment, and the browser only ever sees it masked.
+- `display.items => 'hidden'`: shoppers see one line with the order total instead of the items, on checkout, contributor pages and messages. Pay-by-product is turned off. `itemSnapshot` becomes optional. If you send it, your items still appear in your dashboard and in the `order.funded` webhook.
+
+```php
+$result = QattaPay::intents()->create([
+    'totalAmount' => 24500, // SAR 245.00
+    'currency' => 'SAR',
+    'customer' => ['phone' => '+966512345678'],
+    'display' => [
+        'items' => 'hidden',
+        'summaryLabel' => 'Order #881',      // optional
+        'summaryLabelAr' => 'طلب رقم 881',    // optional
+    ],
+    'metadata' => ['orderId' => '881'],
+]);
+```
+
 ### Orders
 
 These map to the same dashboard actions as **Mark as Fulfilling** / **Mark as Delivered**. Call them from your backend — they are not optional for merchants who want their own OMS in sync, but QattaPay does not require them before payout.
